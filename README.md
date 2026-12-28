@@ -10,7 +10,7 @@ Android only exposes the "Start voice mode" shortcut, shown when you long-press 
 
 ## Setup
 
-1. [Build](#building) the APK and install it (Android 8.0 or later).
+1. Download [`Claude-Voice.apk`](https://github.com/hopexe/claude-voice/raw/main/Claude-Voice.apk) and install it (Android 8.0 or later), or [build it yourself](#building).
 2. Open the **Claude Voice** icon, tap "Open home app settings" and choose Claude Voice as your home app.
 3. Go back to the home screen. From the list that appears, choose the shortcut that starts voice mode.
 4. Tap "Change home app back" and choose your own home app again.
