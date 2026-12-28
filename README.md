@@ -4,6 +4,16 @@
 
 > This is a personal project. It is not an official Anthropic app and is not affiliated with Anthropic. Claude and Opus are names used by Anthropic.
 
+## Why use it
+
+Your default assistant, such as Gemini, stays in place for phone tasks like opening apps and changing settings. When you want to talk to Claude, voice mode is one tap or one phrase away. It is useful if you want to:
+
+- **Keep your current assistant** and still open Claude's voice mode directly.
+- **Start it hands-free** by saying "Hey Google, open Opus".
+- **Automate it**, for example with MacroDroid when you connect your headphones or get in the car.
+
+If you already use Claude as your default assistant and that works for you, you probably don't need this app.
+
 ## What it does
 
 Android only exposes the "Start voice mode" shortcut, shown when you long-press the Claude icon, to the default home app and the default assistant. That is why apps such as MacroDroid can't start it directly. This app pins the shortcut to itself once, then turns it into an ordinary icon that anything can open.
