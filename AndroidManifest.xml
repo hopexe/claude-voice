@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.voicelauncher" android:versionCode="4" android:versionName="1.3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.voicelauncher" android:versionCode="5" android:versionName="1.4">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
   <!-- Since Android 11 an app must declare the packages it looks up. -->
   <queries><package android:name="com.anthropic.claude"/></queries>
