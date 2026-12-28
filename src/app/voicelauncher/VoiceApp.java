@@ -15,7 +15,7 @@ final class VoiceApp {
     static final VoiceApp[] ALL = { CLAUDE, CHATGPT };
 
     final String name, pkg, idKey, labelKey;
-    /** Names to choose from, the default first. The manifest has one activity-alias for each, called name + icon name. */
+    /** Names to choose from, the default first. Each has its own activity, called name + icon name. */
     final String[] iconNames;
     private final Class<?> shortcutActivity;
 
