@@ -12,8 +12,6 @@ Your default assistant, such as Gemini, stays in place for phone tasks like open
 - **Start it hands-free** by saying "Hey Google, open Opus".
 - **Automate it**, for example with MacroDroid when you connect your headphones or get in the car.
 
-If you already use Claude as your default assistant and that works for you, you probably don't need this app.
-
 ## What it does
 
 Android only exposes the "Start voice mode" shortcut, shown when you long-press the Claude icon, to the default home app and the default assistant. That is why apps such as MacroDroid can't start it directly. This app pins the shortcut to itself once, then turns it into an ordinary icon that anything can open.
