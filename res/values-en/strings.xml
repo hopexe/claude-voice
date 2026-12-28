@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declares English as supported; without it a phone set to English first and Turkish second would show Turkish.
+     Every other string falls back to values/. -->
+<resources>
+  <string name="app_name">Claude Voice</string>
+</resources>

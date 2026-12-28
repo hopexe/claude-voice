@@ -12,7 +12,7 @@ public class Shortcut extends Activity {
         Intent r = new Intent();
         r.putExtra(Intent.EXTRA_SHORTCUT_INTENT, i);
         r.putExtra(Intent.EXTRA_SHORTCUT_NAME, "Opus");
-        r.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, Intent.ShortcutIconResource.fromContext(this, R.drawable.ikon));
+        r.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, Intent.ShortcutIconResource.fromContext(this, R.drawable.icon));
         setResult(RESULT_OK, r);
         finish();
     }

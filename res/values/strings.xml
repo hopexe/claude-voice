@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Claude Voice</string>
+  <string name="error">Error: %1$s</string>
+  <string name="selected">Selected: %1$s</string>
+  <string name="step_home">1. Temporarily set your home app to \"Claude Voice\"</string>
+  <string name="step_home_help">After choosing it, press the home button or use the home gesture and this screen will open again. Once you\'ve chosen the shortcut, you\'ll switch back to your own home app.</string>
+  <string name="open_home_settings">Open home app settings</string>
+  <string name="step_choose">2. Choose the shortcut that starts voice mode</string>
+  <string name="none_found">No Claude shortcuts found. Open Claude once, then come back here.</string>
+  <string name="list_failed">Couldn\'t load the list: %1$s</string>
+  <string name="cancel_home">Cancel and change home app back</string>
+  <string name="step_back">3. Now switch back to your own home app</string>
+  <string name="change_home_back">Change home app back</string>
+  <string name="step_done">4. Setup is done, try it</string>
+  <string name="start_voice">Start voice mode</string>
+  <string name="choose_again">If it doesn\'t open, choose the shortcut again:</string>
+  <string name="set_up_again">Set up again</string>
+  <string name="not_chosen">No shortcut has been chosen yet</string>
+</resources>

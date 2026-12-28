@@ -21,6 +21,10 @@ Android only exposes the "Start voice mode" shortcut, shown when you long-press 
 | Opus | Opens Claude in voice mode |
 | Claude Voice | Opens the setup screen |
 
+## Languages
+
+The app is in English by default and switches to Turkish when the phone's language is Turkish, where **Claude Voice** is named **Sesli Claude**. The shortcut names in the setup list come from the Claude app itself.
+
 ## Automation
 
 - **MacroDroid:** choose Opus in the "Launch Application" or "Launch Shortcut" action.

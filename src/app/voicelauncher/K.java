@@ -15,18 +15,19 @@ import java.util.List;
 /** Shortcut API (Android 7.1+). The build jar is API 23, so this public API is called through reflection. */
 final class K {
     static final String CLAUDE = "com.anthropic.claude";
-    static final class Oge { String id, ad; }
+    static final String NAME = "ad"; // Preference key kept from 1.1 so an existing setup carries over.
+    static final class Item { String id, name; }
 
     static LauncherApps la(Context c) { return (LauncherApps) c.getSystemService(Context.LAUNCHER_APPS_SERVICE); }
     static SharedPreferences p(Context c) { return c.getSharedPreferences("a", 0); }
     static String id(Context c) { return p(c).getString("id", null); }
 
-    static boolean anaEkranMi(Context c) {
+    static boolean isHomeApp(Context c) {
         try { return (Boolean) LauncherApps.class.getMethod("hasShortcutHostPermission").invoke(la(c)); }
         catch (Exception e) { return false; }
     }
 
-    static List<Oge> listele(Context c) throws Exception {
+    static List<Item> list(Context c) throws Exception {
         try {
             Class<?> q = Class.forName("android.content.pm.LauncherApps$ShortcutQuery");
             Object s = q.getConstructor().newInstance();
@@ -34,38 +35,38 @@ final class K {
             q.getMethod("setQueryFlags", int.class).invoke(s, 1 | 2 | 8); // dynamic | pinned | manifest
             List<?> l = (List<?>) LauncherApps.class.getMethod("getShortcuts", q, UserHandle.class)
                     .invoke(la(c), s, Process.myUserHandle());
-            List<Oge> r = new ArrayList<Oge>();
+            List<Item> r = new ArrayList<Item>();
             if (l != null) for (Object o : l) {
                 if (!(Boolean) o.getClass().getMethod("isEnabled").invoke(o)) continue;
-                Oge x = new Oge();
+                Item x = new Item();
                 x.id = (String) o.getClass().getMethod("getId").invoke(o);
-                Object ad = o.getClass().getMethod("getShortLabel").invoke(o);
-                if (ad == null) ad = o.getClass().getMethod("getLongLabel").invoke(o);
-                x.ad = ad == null ? x.id : ad.toString();
+                Object label = o.getClass().getMethod("getShortLabel").invoke(o);
+                if (label == null) label = o.getClass().getMethod("getLongLabel").invoke(o);
+                x.name = label == null ? x.id : label.toString();
                 r.add(x);
             }
             return r;
-        } catch (InvocationTargetException e) { throw ic(e); }
+        } catch (InvocationTargetException e) { throw cause(e); }
     }
 
-    static void sabitle(Context c, Oge o) throws Exception {
+    static void pin(Context c, Item o) throws Exception {
         try {
             LauncherApps.class.getMethod("pinShortcuts", String.class, List.class, UserHandle.class)
                     .invoke(la(c), CLAUDE, Collections.singletonList(o.id), Process.myUserHandle());
-        } catch (InvocationTargetException e) { throw ic(e); }
-        p(c).edit().putString("id", o.id).putString("ad", o.ad).commit();
+        } catch (InvocationTargetException e) { throw cause(e); }
+        p(c).edit().putString("id", o.id).putString(NAME, o.name).commit();
     }
 
-    static void baslat(Context c) throws Exception {
+    static void start(Context c) throws Exception {
         String id = id(c);
-        if (id == null) throw new Exception("No shortcut has been chosen yet");
+        if (id == null) throw new Exception(c.getString(R.string.not_chosen));
         try {
             LauncherApps.class.getMethod("startShortcut", String.class, String.class, Rect.class, Bundle.class, UserHandle.class)
                     .invoke(la(c), CLAUDE, id, null, null, Process.myUserHandle());
-        } catch (InvocationTargetException e) { throw ic(e); }
+        } catch (InvocationTargetException e) { throw cause(e); }
     }
 
-    private static Exception ic(InvocationTargetException e) {
+    private static Exception cause(InvocationTargetException e) {
         Throwable t = e.getCause();
         return t instanceof Exception ? (Exception) t : e;
     }

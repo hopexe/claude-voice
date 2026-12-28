@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Sesli Claude</string>
+  <string name="error">Hata: %1$s</string>
+  <string name="selected">Seçili: %1$s</string>
+  <string name="step_home">1. Ana ekranı geçici olarak \"Sesli Claude\" yap</string>
+  <string name="step_home_help">Seçtikten sonra ana ekran tuşuna ya da hareketine bas, bu ekran yine açılır. Kısayolu seçince kendi ana ekranına geri döneceksin.</string>
+  <string name="open_home_settings">Ana ekran ayarını aç</string>
+  <string name="step_choose">2. Sesli modu başlatan kısayolu seç</string>
+  <string name="none_found">Claude\'un kısayolu bulunamadı. Claude\'u bir kez açıp buraya dön.</string>
+  <string name="list_failed">Liste alınamadı: %1$s</string>
+  <string name="cancel_home">Vazgeç, ana ekranı geri değiştir</string>
+  <string name="step_back">3. Şimdi kendi ana ekranına geri dön</string>
+  <string name="change_home_back">Ana ekranı geri değiştir</string>
+  <string name="step_done">4. Kurulum bitti, dene</string>
+  <string name="start_voice">Sesli modu başlat</string>
+  <string name="choose_again">Açılmazsa kısayolu yeniden seç:</string>
+  <string name="set_up_again">Baştan kur</string>
+  <string name="not_chosen">Kısayol henüz seçilmedi</string>
+</resources>
