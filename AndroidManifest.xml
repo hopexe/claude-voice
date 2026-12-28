@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.voicelauncher" android:versionCode="2" android:versionName="1.1">
-  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="29"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.voicelauncher" android:versionCode="3" android:versionName="1.2">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+  <!-- Since Android 11 an app must declare the packages it looks up. -->
+  <queries><package android:name="com.anthropic.claude"/></queries>
   <application android:label="Claude Voice" android:icon="@drawable/ikon" android:allowBackup="false">
     <activity android:name=".Launch" android:label="Opus" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>

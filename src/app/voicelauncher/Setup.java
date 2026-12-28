@@ -2,6 +2,7 @@ package app.voicelauncher;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
@@ -25,6 +26,9 @@ public class Setup extends Activity {
         k.setOrientation(LinearLayout.VERTICAL);
         k.setPadding(d, d, d, d * 3);
         ScrollView s = new ScrollView(this);
+        // From Android 15 content is drawn behind the system bars: keep it clear of them and use dark status bar icons.
+        s.setFitsSystemWindows(true);
+        if (Build.VERSION.SDK_INT >= 35) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         s.addView(k);
         setContentView(s);
 
