@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="error">Hata: %1$s</string>
-  <string name="selected">Seçili: %1$s</string>
-  <string name="step_home">1. Ana ekranı geçici olarak \"Claude Voice\" yap</string>
+  <string name="selected">%1$s için seçili: %2$s</string>
+  <string name="step_home">1. Ana ekranı geçici olarak \"VoiceTap\" yap</string>
   <string name="step_home_help">Seçtikten sonra ana ekran tuşuna ya da hareketine bas, bu ekran yine açılır. Kısayolu seçince kendi ana ekranına geri döneceksin.</string>
   <string name="open_home_settings">Ana ekran ayarını aç</string>
-  <string name="step_choose">2. Sesli modu başlatan kısayolu seç</string>
-  <string name="none_found">Claude\'un kısayolu bulunamadı. Claude\'u bir kez açıp buraya dön.</string>
+  <string name="step_choose">2. İstediğin her uygulama için sesli modu başlatan kısayolu seç</string>
+  <string name="none_found">%1$s kısayolu bulunamadı. %1$s uygulamasını bir kez açıp buraya dön.</string>
   <string name="list_failed">Liste alınamadı: %1$s</string>
   <string name="cancel_home">Vazgeç, ana ekranı geri değiştir</string>
   <string name="step_back">3. Şimdi kendi ana ekranına geri dön</string>
   <string name="change_home_back">Ana ekranı geri değiştir</string>
   <string name="step_done">4. Kurulum bitti, dene</string>
-  <string name="start_voice">Sesli modu başlat</string>
+  <string name="start_voice">%1$s sesli modunu başlat</string>
   <string name="choose_again">Açılmazsa kısayolu yeniden seç:</string>
   <string name="set_up_again">Baştan kur</string>
-  <string name="not_chosen">Kısayol henüz seçilmedi</string>
+  <string name="icon_name">%1$s simgesinin adı: %2$s</string>
+  <string name="choose_name">%1$s simgesinin adı</string>
+  <string name="icon_name_help">Değiştirmek için ada dokun. Eski simge ana ekrandan kalkar, yenisini uygulama listesinden ekle. \"Hey Google, … aç\" derken yeni adı kullan.</string>
+  <string name="can_add">%1$s desteğini de ekleyebilirsin: ana ekranı yeniden VoiceTap yap, ana ekran tuşuna bas ve kısayolunu seç.</string>
+  <string name="not_chosen">%1$s için kısayol henüz seçilmedi</string>
 </resources>

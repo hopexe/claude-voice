@@ -14,24 +14,21 @@ import java.util.List;
 
 /** Shortcut API (Android 7.1+). The build jar is API 23, so this public API is called through reflection. */
 final class K {
-    static final String CLAUDE = "com.anthropic.claude";
-    static final String NAME = "ad"; // Preference key kept from 1.1 so an existing setup carries over.
     static final class Item { String id, name; }
 
     static LauncherApps la(Context c) { return (LauncherApps) c.getSystemService(Context.LAUNCHER_APPS_SERVICE); }
     static SharedPreferences p(Context c) { return c.getSharedPreferences("a", 0); }
-    static String id(Context c) { return p(c).getString("id", null); }
 
     static boolean isHomeApp(Context c) {
         try { return (Boolean) LauncherApps.class.getMethod("hasShortcutHostPermission").invoke(la(c)); }
         catch (Exception e) { return false; }
     }
 
-    static List<Item> list(Context c) throws Exception {
+    static List<Item> list(Context c, VoiceApp a) throws Exception {
         try {
             Class<?> q = Class.forName("android.content.pm.LauncherApps$ShortcutQuery");
             Object s = q.getConstructor().newInstance();
-            q.getMethod("setPackage", String.class).invoke(s, CLAUDE);
+            q.getMethod("setPackage", String.class).invoke(s, a.pkg);
             q.getMethod("setQueryFlags", int.class).invoke(s, 1 | 2 | 8); // dynamic | pinned | manifest
             List<?> l = (List<?>) LauncherApps.class.getMethod("getShortcuts", q, UserHandle.class)
                     .invoke(la(c), s, Process.myUserHandle());
@@ -49,20 +46,20 @@ final class K {
         } catch (InvocationTargetException e) { throw cause(e); }
     }
 
-    static void pin(Context c, Item o) throws Exception {
+    static void pin(Context c, VoiceApp a, Item o) throws Exception {
         try {
             LauncherApps.class.getMethod("pinShortcuts", String.class, List.class, UserHandle.class)
-                    .invoke(la(c), CLAUDE, Collections.singletonList(o.id), Process.myUserHandle());
+                    .invoke(la(c), a.pkg, Collections.singletonList(o.id), Process.myUserHandle());
         } catch (InvocationTargetException e) { throw cause(e); }
-        p(c).edit().putString("id", o.id).putString(NAME, o.name).commit();
+        a.save(c, o);
     }
 
-    static void start(Context c) throws Exception {
-        String id = id(c);
-        if (id == null) throw new Exception(c.getString(R.string.not_chosen));
+    static void start(Context c, VoiceApp a) throws Exception {
+        String id = a.shortcutId(c);
+        if (id == null) throw new Exception(c.getString(R.string.not_chosen, a.name));
         try {
             LauncherApps.class.getMethod("startShortcut", String.class, String.class, Rect.class, Bundle.class, UserHandle.class)
-                    .invoke(la(c), CLAUDE, id, null, null, Process.myUserHandle());
+                    .invoke(la(c), a.pkg, id, null, null, Process.myUserHandle());
         } catch (InvocationTargetException e) { throw cause(e); }
     }
 

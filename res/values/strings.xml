@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Claude Voice</string>
+  <string name="app_name">VoiceTap</string>
   <string name="error">Error: %1$s</string>
-  <string name="selected">Selected: %1$s</string>
-  <string name="step_home">1. Temporarily set your home app to \"Claude Voice\"</string>
+  <string name="selected">%1$s selected: %2$s</string>
+  <string name="step_home">1. Temporarily set your home app to \"VoiceTap\"</string>
   <string name="step_home_help">After choosing it, press the home button or use the home gesture and this screen will open again. Once you\'ve chosen the shortcut, you\'ll switch back to your own home app.</string>
   <string name="open_home_settings">Open home app settings</string>
-  <string name="step_choose">2. Choose the shortcut that starts voice mode</string>
-  <string name="none_found">No Claude shortcuts found. Open Claude once, then come back here.</string>
+  <string name="step_choose">2. Choose the shortcut that starts voice mode for each app you want</string>
+  <string name="none_found">No %1$s shortcuts found. Open %1$s once, then come back here.</string>
   <string name="list_failed">Couldn\'t load the list: %1$s</string>
   <string name="cancel_home">Cancel and change home app back</string>
   <string name="step_back">3. Now switch back to your own home app</string>
   <string name="change_home_back">Change home app back</string>
   <string name="step_done">4. Setup is done, try it</string>
-  <string name="start_voice">Start voice mode</string>
+  <string name="start_voice">Start %1$s voice mode</string>
   <string name="choose_again">If it doesn\'t open, choose the shortcut again:</string>
   <string name="set_up_again">Set up again</string>
-  <string name="not_chosen">No shortcut has been chosen yet</string>
+  <string name="icon_name">%1$s icon name: %2$s</string>
+  <string name="choose_name">Name of the %1$s icon</string>
+  <string name="icon_name_help">Tap a name to change it. The old icon then leaves the home screen; add the new one from the app list. \"Hey Google, open …\" uses the new name.</string>
+  <string name="can_add">You can also add %1$s: set VoiceTap as your home app again, press the home button and choose its shortcut.</string>
+  <string name="not_chosen">No %1$s shortcut has been chosen yet</string>
 </resources>

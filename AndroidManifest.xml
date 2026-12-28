@@ -1,17 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.voicelauncher" android:versionCode="7" android:versionName="1.6">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.voicelauncher" android:versionCode="8" android:versionName="1.7">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
   <!-- Since Android 11 an app must declare the packages it looks up. -->
-  <queries><package android:name="com.anthropic.claude"/></queries>
-  <application android:label="@string/app_name" android:icon="@drawable/launcher" android:allowBackup="false">
-    <activity android:name=".Launch" android:label="Opus" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+  <queries><package android:name="com.anthropic.claude"/><package android:name="com.openai.chatgpt"/></queries>
+  <application android:label="@string/app_name" android:icon="@drawable/launcher_setup" android:allowBackup="false">
+    <!-- Automations start these two by name, so they stay the same whatever the icon is called. -->
+    <activity android:name=".Launch" android:label="Claude" android:icon="@drawable/launcher" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+    <activity android:name=".LaunchChatGpt" android:label="ChatGPT" android:icon="@drawable/launcher_chatgpt" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+
+    <!-- The icons: one alias for each name in VoiceApp. The app turns on the chosen one; ChatGPT has none until its shortcut is chosen. -->
+    <activity-alias android:name=".ClaudeOpus" android:targetActivity=".Launch" android:label="Opus" android:icon="@drawable/launcher" android:enabled="true" android:exported="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
-    </activity>
-    <activity android:name=".Setup" android:label="@string/app_name" android:exported="true" android:launchMode="singleTask" android:theme="@android:style/Theme.Material.Light">
+    </activity-alias>
+    <activity-alias android:name=".ClaudeSonnet" android:targetActivity=".Launch" android:label="Sonnet" android:icon="@drawable/launcher" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".ClaudeHaiku" android:targetActivity=".Launch" android:label="Haiku" android:icon="@drawable/launcher" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".ClaudeFable" android:targetActivity=".Launch" android:label="Fable" android:icon="@drawable/launcher" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".ChatGPTAstra" android:targetActivity=".LaunchChatGpt" android:label="Astra" android:icon="@drawable/launcher_chatgpt" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".ChatGPTSol" android:targetActivity=".LaunchChatGpt" android:label="Sol" android:icon="@drawable/launcher_chatgpt" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".ChatGPTTerra" android:targetActivity=".LaunchChatGpt" android:label="Terra" android:icon="@drawable/launcher_chatgpt" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".ChatGPTLuna" android:targetActivity=".LaunchChatGpt" android:label="Luna" android:icon="@drawable/launcher_chatgpt" android:enabled="false" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+
+    <activity android:name=".Setup" android:exported="true" android:launchMode="singleTask" android:theme="@android:style/Theme.Material.Light">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
     </activity>
-    <activity android:name=".Shortcut" android:label="Opus" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+    <activity android:name=".Shortcut" android:label="Claude" android:icon="@drawable/launcher" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+      <intent-filter><action android:name="android.intent.action.CREATE_SHORTCUT"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+    </activity>
+    <activity android:name=".ShortcutChatGpt" android:label="ChatGPT" android:icon="@drawable/launcher_chatgpt" android:enabled="false" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
       <intent-filter><action android:name="android.intent.action.CREATE_SHORTCUT"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
     </activity>
   </application>
