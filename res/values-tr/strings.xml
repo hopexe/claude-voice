@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Sesli Claude</string>
   <string name="error">Hata: %1$s</string>
   <string name="selected">Seçili: %1$s</string>
-  <string name="step_home">1. Ana ekranı geçici olarak \"Sesli Claude\" yap</string>
+  <string name="step_home">1. Ana ekranı geçici olarak \"Claude Voice\" yap</string>
   <string name="step_home_help">Seçtikten sonra ana ekran tuşuna ya da hareketine bas, bu ekran yine açılır. Kısayolu seçince kendi ana ekranına geri döneceksin.</string>
   <string name="open_home_settings">Ana ekran ayarını aç</string>
   <string name="step_choose">2. Sesli modu başlatan kısayolu seç</string>

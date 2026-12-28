@@ -1,4 +1,4 @@
-# Claude Voice Launcher
+# Claude Voice
 
 **Claude Voice** is a small Android app that opens the Claude app directly in **voice mode**, with a single tap or by saying "Hey Google, open Opus". It needs no root, Shizuku or accessibility permission, and your default assistant stays the same.
 
@@ -23,7 +23,7 @@ Android only exposes the "Start voice mode" shortcut, shown when you long-press 
 
 ## Languages
 
-The app is in English by default and switches to Turkish when the phone's language is Turkish, where **Claude Voice** is named **Sesli Claude**. The shortcut names in the setup list come from the Claude app itself.
+The app is in English by default and switches to Turkish when the phone's language is Turkish. The shortcut names in the setup list come from the Claude app itself.
 
 ## Automation
 
