@@ -2,5 +2,5 @@
 <!-- Declares English as supported; without it a phone set to English first and Turkish second would show Turkish.
      Every other string falls back to values/. -->
 <resources>
-  <string name="app_name">VoiceTap</string>
+  <string name="app_name">Opus</string>
 </resources>

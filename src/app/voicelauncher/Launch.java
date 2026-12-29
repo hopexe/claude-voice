@@ -14,6 +14,7 @@ public class Launch extends Activity {
         super.onResume();
         if (done) { finish(); return; }
         done = true;
+        if (app().shortcutId(this) == null) { startActivity(new Intent(this, Setup.class)); finish(); return; }
         try { K.start(this, app()); }
         catch (Exception e) {
             startActivity(new Intent(this, Setup.class).putExtra("error", e.getClass().getSimpleName() + ": " + e.getMessage()));

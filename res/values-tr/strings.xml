@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="settings_name">Opus ayarları</string>
   <string name="error">Hata: %1$s</string>
   <string name="selected">%1$s için seçili: %2$s</string>
-  <string name="step_home">1. Ana ekranı geçici olarak \"VoiceTap\" yap</string>
+  <string name="step_home">1. Ana ekranı geçici olarak \"Opus\" yap</string>
   <string name="step_home_help">Seçtikten sonra ana ekran tuşuna ya da hareketine bas, bu ekran yine açılır. Kısayolu seçince kendi ana ekranına geri döneceksin.</string>
   <string name="open_home_settings">Ana ekran ayarını aç</string>
   <string name="step_choose">2. İstediğin her uygulama için sesli modu başlatan kısayolu seç</string>
@@ -17,7 +18,7 @@
   <string name="set_up_again">Baştan kur</string>
   <string name="icon_name">%1$s simgesinin adı: %2$s</string>
   <string name="choose_name">%1$s simgesinin adı</string>
-  <string name="icon_name_help">Değiştirmek için ada dokun. Eski simge ana ekrandan kalkar, yenisini uygulama listesinden ekle. \"Hey Google, … aç\" derken yeni adı kullan.</string>
-  <string name="can_add">%1$s desteğini de ekleyebilirsin: ana ekranı yeniden VoiceTap yap, ana ekran tuşuna bas ve kısayolunu seç.</string>
+  <string name="icon_name_help">Değiştirmek için ada dokun. Eski simge ana ekrandan kalkar, yenisini uygulama listesinden ekle. Sesle açmak yalnızca uygulamanın adıyla, \"Opus\" ile çalışır.</string>
+  <string name="can_add">%1$s desteğini de ekleyebilirsin: ana ekranı yeniden Opus yap, ana ekran tuşuna bas ve kısayolunu seç.</string>
   <string name="not_chosen">%1$s için kısayol henüz seçilmedi</string>
 </resources>
